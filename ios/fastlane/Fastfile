@@ -1,0 +1,26 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build debug app for iOS simulator"
+  lane :build_debug do
+    build_ios_app(
+      workspace: "AvPlayer.xcworkspace",
+      scheme: "AvPlayer",
+      configuration: "Debug",
+      destination: "generic/platform=iOS Simulator",
+      clean: true,
+      skip_archive: true,
+      skip_package_ipa: true,
+      xcargs: "CODE_SIGNING_ALLOWED=NO"
+    )
+  end
+
+  desc "Run iOS tests"
+  lane :test do
+    scan(
+      workspace: "AvPlayer.xcworkspace",
+      scheme: "AvPlayer",
+      clean: true
+    )
+  end
+end

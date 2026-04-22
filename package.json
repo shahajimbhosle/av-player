@@ -5,6 +5,10 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
+    "fastlane:ios:build": "cd ios && bundle exec fastlane build_debug",
+    "fastlane:ios:test": "cd ios && bundle exec fastlane test",
+    "fastlane:android:build": "cd android && bundle exec fastlane build_debug",
+    "fastlane:android:test": "cd android && bundle exec fastlane test",
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest"
